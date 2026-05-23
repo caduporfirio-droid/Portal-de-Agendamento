@@ -1,382 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
-
 /* ==========================================
-   CSS VARIABLES & DESIGN SYSTEM (DARK/LINEAR)
+   PAINEL PRINCIPAL & DASHBOARD (CSS VANILLA)
    ========================================== */
-:root {
-  --bg-primary: #090d16;
-  --bg-secondary: #0f172a;
-  --bg-card: rgba(30, 41, 59, 0.45);
-  --bg-card-hover: rgba(30, 41, 59, 0.7);
-  --border-color: rgba(255, 255, 255, 0.08);
-  --border-color-focus: #6366f1;
-  
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  
-  --primary: #6366f1;
-  --primary-hover: #4f46e5;
-  --primary-glow: rgba(99, 102, 241, 0.15);
-  
-  --success: #10b981;
-  --success-bg: rgba(16, 185, 129, 0.1);
-  --success-hover: #059669;
-  
-  --danger: #f43f5e;
-  --danger-bg: rgba(244, 63, 94, 0.1);
-  
-  --warning: #f59e0b;
-  --warning-bg: rgba(245, 158, 11, 0.1);
-  
-  --font-heading: 'Outfit', sans-serif;
-  --font-body: 'Inter', sans-serif;
-  
-  --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 24px;
-  --radius-full: 9999px;
-  
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
-  --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.4);
-  --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.25);
-  
-  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
 
-/* Light Theme Variables */
-body.light-theme {
-  --bg-primary: #f1f5f9;
-  --bg-secondary: #ffffff;
-  --bg-card: rgba(255, 255, 255, 0.85);
-  --bg-card-hover: rgba(255, 255, 255, 0.95);
-  --border-color: rgba(0, 0, 0, 0.08);
-  --border-color-focus: #4f46e5;
-  
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #94a3b8;
-  
-  --primary-glow: rgba(99, 102, 241, 0.1);
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
-  --shadow-glow: 0 0 15px rgba(99, 102, 241, 0.15);
-}
-
-/* ==========================================
-   RESET & BASE STYLES
-   ========================================== */
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: var(--font-body);
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  min-height: 100vh;
-  overflow-x: hidden;
-  line-height: 1.5;
-  transition: background-color 0.3s ease;
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
-/* Scrollbar Style */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-::-webkit-scrollbar-track {
-  background: var(--bg-primary);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--border-color);
-  border-radius: var(--radius-full);
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--text-muted);
-}
-
-/* Glassmorphism Background Pattern */
-.bg-glow-effect {
-  position: fixed;
-  top: -20%;
-  left: -10%;
-  width: 60vw;
-  height: 60vw;
-  background: radial-gradient(circle, rgba(99, 102, 241, 0.08) 0%, rgba(0,0,0,0) 70%);
-  z-index: -1;
-  pointer-events: none;
-  filter: blur(80px);
-}
-.bg-glow-effect-secondary {
-  position: fixed;
-  bottom: -20%;
-  right: -10%;
-  width: 50vw;
-  height: 50vw;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.05) 0%, rgba(0,0,0,0) 70%);
-  z-index: -1;
-  pointer-events: none;
-  filter: blur(80px);
-}
-
-/* ==========================================
-   UTILITY & LAYOUTS
-   ========================================== */
-.container {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 0 24px;
-  width: 100%;
-}
-
-.flex-center {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.text-gradient {
-  background: linear-gradient(135deg, #a5b4fc 0%, #6366f1 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-body.light-theme .text-gradient {
-  background: linear-gradient(135deg, #4f46e5 0%, #312e81 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* Button UI */
-.btn {
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 0.95rem;
-  padding: 12px 24px;
-  border-radius: var(--radius-md);
-  border: 1px solid transparent;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  transition: var(--transition);
-  user-select: none;
-}
-
-.btn-primary {
-  background-color: var(--primary);
-  color: #ffffff;
-  box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
-}
-.btn-primary:hover {
-  background-color: var(--primary-hover);
-  box-shadow: var(--shadow-glow);
-  transform: translateY(-2px);
-}
-.btn-primary:active {
-  transform: translateY(0);
-}
-
-.btn-secondary {
-  background-color: transparent;
-  border: 1px solid var(--border-color);
-  color: var(--text-primary);
-}
-.btn-secondary:hover {
-  background-color: var(--border-color);
-  border-color: var(--text-secondary);
-}
-
-.btn-success {
-  background-color: var(--success);
-  color: #ffffff;
-  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
-}
-.btn-success:hover {
-  background-color: var(--success-hover);
-  transform: translateY(-2px);
-}
-
-.btn-ghost {
-  background: transparent;
-  border: none;
-  color: var(--text-secondary);
-  padding: 8px 16px;
-}
-.btn-ghost:hover {
-  color: var(--text-primary);
-  background-color: var(--border-color);
-}
-
-.btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-  transform: none !important;
-  box-shadow: none !important;
-}
-
-/* Theme Toggle */
-.theme-toggle-btn {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius-md);
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  color: var(--text-primary);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: var(--transition);
-  z-index: 1000;
-  backdrop-filter: blur(10px);
-}
-.theme-toggle-btn:hover {
-  border-color: var(--border-color-focus);
-  transform: scale(1.05);
-}
-
-/* ==========================================
-   VIEW TOGGLING (SPA STATE)
-   ========================================== */
-.view-section {
-  display: none;
-  opacity: 0;
-  transition: opacity 0.4s ease-out;
-}
-.view-section.active {
-  display: block;
-  opacity: 1;
-}
-
-/* ==========================================
-   1. LOGIN AREA
-   ========================================== */
-.login-wrapper {
-  min-height: 100vh;
-  padding: 24px;
-}
-
-.login-card {
-  width: 100%;
-  max-width: 450px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-color);
-  backdrop-filter: blur(20px);
-  border-radius: var(--radius-lg);
-  padding: 40px;
-  box-shadow: var(--shadow-md);
-  text-align: center;
-  animation: floatIn 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.login-logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  font-family: var(--font-heading);
-  font-size: 1.8rem;
-  font-weight: 800;
-  margin-bottom: 8px;
-}
-.login-logo i {
-  color: var(--primary);
-  font-size: 2rem;
-}
-
-.login-subtitle {
-  color: var(--text-secondary);
-  font-size: 0.95rem;
-  margin-bottom: 32px;
-}
-
-.input-group {
-  margin-bottom: 20px;
-  text-align: left;
-  position: relative;
-}
-
-.input-label {
-  display: block;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  margin-bottom: 8px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-.input-container-icon {
-  position: relative;
-}
-
-.input-container-icon i {
-  position: absolute;
-  left: 16px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--text-muted);
-  font-size: 1.1rem;
-  transition: var(--transition);
-}
-
-.form-control {
-  width: 100%;
-  padding: 14px 16px 14px 48px;
-  border-radius: var(--radius-md);
-  background: rgba(15, 23, 42, 0.6);
-  border: 1px solid var(--border-color);
-  color: var(--text-primary);
-  font-family: var(--font-body);
-  font-size: 0.95rem;
-  transition: var(--transition);
-}
-
-body.light-theme .form-control {
-  background: #ffffff;
-}
-
-.form-control:focus {
-  outline: none;
-  border-color: var(--border-color-focus);
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
-}
-
-.form-control:focus + i {
-  color: var(--primary);
-}
-
-.login-footer {
-  margin-top: 24px;
-  font-size: 0.85rem;
-  color: var(--text-muted);
-}
-.login-footer a {
-  color: var(--primary);
-  text-decoration: none;
-  font-weight: 500;
-}
-.login-footer a:hover {
-  text-decoration: underline;
-}
-
-/* ==========================================
-   2. APP SHELL & LAYOUT
-   ========================================== */
 .app-shell {
   display: flex;
   min-height: 100vh;
@@ -467,16 +92,24 @@ body.light-theme .form-control {
 .user-info {
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+  max-width: 140px;
 }
 
 .user-name {
   font-size: 0.9rem;
   font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .user-role {
   font-size: 0.75rem;
   color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Main Content Layout */
@@ -506,7 +139,7 @@ body.light-theme .form-control {
   font-size: 0.95rem;
 }
 
-/* Mobile Sidebar Toggle Header */
+/* Mobile Header */
 .mobile-header {
   display: none;
   justify-content: space-between;
@@ -526,9 +159,7 @@ body.light-theme .form-control {
   cursor: pointer;
 }
 
-/* ==========================================
-   3. SCHEDULING FORM / STEPPER WIZARD
-   ========================================== */
+/* Stepper Stepping Wizard */
 .stepper-card {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
@@ -539,7 +170,6 @@ body.light-theme .form-control {
   margin-bottom: 32px;
 }
 
-/* Step Bar Indicators */
 .stepper-nav {
   display: flex;
   justify-content: space-between;
@@ -565,7 +195,6 @@ body.light-theme .form-control {
   position: absolute;
   top: 20px;
   left: 0;
-  width: 0%;
   height: 2px;
   background: var(--primary);
   z-index: 2;
@@ -623,7 +252,6 @@ body.light-theme .form-control {
   color: var(--success);
 }
 
-/* Step Content Transitions */
 .step-pane {
   display: none;
   animation: fadeIn 0.4s ease-in-out forwards;
@@ -633,7 +261,7 @@ body.light-theme .form-control {
 }
 
 /* ==========================================
-   STEP 1: PEDIDO SELECTION & CONSOLIDATION
+   STEP 1: ORDER INPUTS
    ========================================== */
 .order-consolidation-list {
   display: flex;
@@ -804,7 +432,6 @@ body.light-theme .form-control {
   gap: 8px;
 }
 
-/* Individual Calendar Day Component */
 .calendar-day {
   aspect-ratio: 1;
   display: flex;
@@ -825,7 +452,6 @@ body.light-theme .form-control {
   opacity: 0;
 }
 
-/* Day availability styling */
 .calendar-day.available {
   background: rgba(16, 185, 129, 0.04);
   border-color: rgba(16, 185, 129, 0.25);
@@ -888,7 +514,7 @@ body.light-theme .form-control {
   border: 1px solid var(--border-color);
 }
 
-/* Time Slots Styling */
+/* Time Slots */
 .slots-container {
   display: flex;
   flex-direction: column;
@@ -967,7 +593,6 @@ body.light-theme .form-control {
   margin-bottom: 24px;
 }
 
-/* Boarding Pass Ticket Aesthetic */
 .boarding-pass {
   width: 100%;
   max-width: 480px;
@@ -1035,6 +660,7 @@ body.light-theme .form-control {
   font-family: var(--font-heading);
   font-size: 1.25rem;
   font-weight: 800;
+  color: #0f172a;
 }
 .bp-point .bp-sub {
   font-size: 0.75rem;
@@ -1056,7 +682,7 @@ body.light-theme .form-control {
   left: 0;
   right: 0;
   height: 1px;
-  border-top: 2px dashed #e2e8f0;
+  border-top: 2px dashed #cbd5e1;
   z-index: 1;
 }
 .bp-plane-icon i {
@@ -1090,7 +716,7 @@ body.light-theme .form-control {
   color: #0f172a;
 }
 
-/* Boarding Pass Ticket Cut Line Effect */
+/* Boarding Pass cut-out holes */
 .boarding-pass-divider {
   position: relative;
   height: 20px;
@@ -1105,10 +731,6 @@ body.light-theme .form-control {
   right: 0;
   height: 2px;
   border-bottom: 2px dashed #cbd5e1;
-}
-.boarding-pass-divider::after {
-  content: '';
-  /* Side circular punches */
 }
 .bp-punch-left, .bp-punch-right {
   width: 20px;
@@ -1154,7 +776,6 @@ body.light-theme .form-control {
   color: #64748b;
 }
 
-/* Actions Menu */
 .voucher-actions {
   display: flex;
   gap: 12px;
@@ -1165,9 +786,7 @@ body.light-theme .form-control {
   flex: 1;
 }
 
-/* ==========================================
-   NAVIGATION / ACTION BUTTONS FOR STEPS
-   ========================================== */
+/* Stepper Navigation buttons */
 .stepper-actions {
   display: flex;
   justify-content: space-between;
@@ -1177,7 +796,7 @@ body.light-theme .form-control {
 }
 
 /* ==========================================
-   MY BOOKINGS VIEW / DASHBOARD
+   MY BOOKINGS HISTORY LIST
    ========================================== */
 .dashboard-actions-header {
   display: flex;
@@ -1199,7 +818,6 @@ body.light-theme .form-control {
   gap: 20px;
 }
 
-/* Dashboard Booking Item Card */
 .booking-item-card {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
@@ -1279,7 +897,6 @@ body.light-theme .form-control {
   color: var(--text-muted);
 }
 
-/* Empty State Styling */
 .empty-state {
   text-align: center;
   padding: 48px 24px;
@@ -1295,40 +912,73 @@ body.light-theme .form-control {
 }
 .empty-state p {
   color: var(--text-secondary);
-  margin-bottom: 16px;
 }
 
 /* ==========================================
-   ANIMATIONS & EFFECTS
+   RESPONSIVE DESIGN (MEDIA QUERIES)
    ========================================== */
-@keyframes floatIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+@media (max-width: 1024px) {
+  .calendar-slots-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
 }
 
-@keyframes fadeIn {
-  from { opacity: 0; transform: scale(0.98); }
-  to { opacity: 1; transform: scale(1); }
+@media (max-width: 768px) {
+  .app-sidebar {
+    transform: translateX(-100%);
+    box-shadow: 4px 0 20px rgba(0,0,0,0.5);
+  }
+  
+  .app-sidebar.open {
+    transform: translateX(0);
+  }
+  
+  .app-content {
+    margin-left: 0;
+    max-width: 100%;
+    padding: 24px 16px;
+  }
+  
+  .mobile-header {
+    display: flex;
+  }
+  
+  .driver-form-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .stepper-card {
+    padding: 20px 16px;
+  }
+  
+  .stepper-nav-progress {
+    display: none;
+  }
+  
+  .stepper-nav {
+    gap: 8px;
+  }
+  .step-title {
+    display: none;
+  }
+  
+  .dashboard-actions-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  
+  .search-filters-bar {
+    max-width: 100%;
+  }
+  
+  .voucher-actions {
+    flex-direction: column;
+  }
 }
 
-@keyframes slideInDown {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Print View Styles (for Voucher PDF Download) */
+/* Print layout trigger configuration */
 @media print {
   body {
     background: #ffffff !important;
@@ -1366,227 +1016,4 @@ body.light-theme .form-control {
   .bp-punch-left, .bp-punch-right {
     display: none;
   }
-}
-
-/* ==========================================
-   RESPONSIVE DESIGN (MEDIA QUERIES)
-   ========================================== */
-@media (max-width: 1024px) {
-  .calendar-slots-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
-  }
-}
-
-@media (max-width: 768px) {
-  /* Sidebar responsive */
-  .app-sidebar {
-    transform: translateX(-100%);
-    box-shadow: 4px 0 20px rgba(0,0,0,0.5);
-  }
-  
-  .app-sidebar.open {
-    transform: translateX(0);
-  }
-  
-  .app-content {
-    margin-left: 0;
-    max-width: 100%;
-    padding: 24px 16px;
-  }
-  
-  .mobile-header {
-    display: flex;
-  }
-  
-  /* Grid conversions to vertical */
-  .driver-form-grid {
-    grid-template-columns: 1fr;
-  }
-  
-  .stepper-card {
-    padding: 20px 16px;
-  }
-  
-  .stepper-nav-progress {
-    display: none; /* Hide progress bar connecting nodes on small screens */
-  }
-  
-  .stepper-nav {
-    gap: 8px;
-  }
-  .step-title {
-    display: none; /* Hide title texts under bubbles on small devices */
-  }
-  
-  .dashboard-actions-header {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 16px;
-  }
-  
-  .search-filters-bar {
-    max-width: 100%;
-  }
-  
-  .voucher-actions {
-    flex-direction: column;
-  }
-}
-
-/* ==========================================
-   PASSWORD EXPOSURE & FLUTUANTE TOAST SYSTEM
-   ========================================== */
-.btn-toggle-password {
-  position: absolute;
-  right: 16px;
-  top: 50%;
-  transform: translateY(-50%);
-  background: none;
-  border: none;
-  color: var(--text-muted);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: var(--transition);
-  padding: 4px;
-  z-index: 5;
-}
-
-.btn-toggle-password:hover {
-  color: var(--text-primary);
-}
-
-.toast-container {
-  position: fixed;
-  top: 24px;
-  right: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  z-index: 9999;
-  pointer-events: none;
-}
-
-.toast-alert {
-  pointer-events: auto;
-  background: rgba(30, 41, 59, 0.95);
-  border: 1px solid var(--border-color);
-  backdrop-filter: blur(10px);
-  color: var(--text-primary);
-  padding: 16px 20px;
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-md);
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 320px;
-  max-width: 450px;
-  animation: slideInLeft 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  transition: opacity 0.3s ease;
-}
-
-.toast-alert.danger {
-  border-left: 4px solid var(--danger);
-}
-
-.toast-alert.success {
-  border-left: 4px solid var(--success);
-}
-
-.toast-alert.warning {
-  border-left: 4px solid var(--warning);
-}
-
-.toast-icon {
-  font-size: 1.25rem;
-}
-.toast-alert.danger .toast-icon { color: var(--danger); }
-.toast-alert.success .toast-icon { color: var(--success); }
-.toast-alert.warning .toast-icon { color: var(--warning); }
-
-.toast-message {
-  font-size: 0.9rem;
-  font-weight: 500;
-  flex-grow: 1;
-}
-
-.toast-close {
-  background: none;
-  border: none;
-  color: var(--text-muted);
-  cursor: pointer;
-  padding: 4px;
-  font-size: 1.1rem;
-}
-.toast-close:hover {
-  color: var(--text-primary);
-}
-
-@keyframes slideInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(50px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-/* ==========================================
-   AUTH TABS SWITCHER ESTILOS
-   ========================================== */
-.auth-tabs {
-  display: flex;
-  position: relative;
-  background: rgba(15, 23, 42, 0.4);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 4px;
-  margin-bottom: 28px;
-}
-
-body.light-theme .auth-tabs {
-  background: rgba(0, 0, 0, 0.05);
-}
-
-.auth-tab-btn {
-  flex: 1;
-  background: none;
-  border: none;
-  color: var(--text-secondary);
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  font-weight: 600;
-  padding: 10px 0;
-  cursor: pointer;
-  z-index: 2;
-  transition: var(--transition);
-}
-
-.auth-tab-btn:hover {
-  color: var(--text-primary);
-}
-
-.auth-tab-btn.active {
-  color: #ffffff;
-}
-
-body.light-theme .auth-tab-btn.active {
-  color: #ffffff;
-}
-
-.auth-tab-indicator {
-  position: absolute;
-  top: 4px;
-  left: 4px;
-  bottom: 4px;
-  width: calc(50% - 4px);
-  background: var(--primary);
-  border-radius: calc(var(--radius-md) - 2px);
-  z-index: 1;
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);
 }
