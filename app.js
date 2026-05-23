@@ -205,6 +205,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const registerSection = document.getElementById('registerSection');
   const btnGotoRegister = document.getElementById('btnGotoRegister');
   const btnGotoLogin = document.getElementById('btnGotoLogin');
+  const tabLoginBtn = document.getElementById('tabLoginBtn');
+  const tabRegisterBtn = document.getElementById('tabRegisterBtn');
 
   const loginForm = document.getElementById('loginForm');
   const loginEmailInput = document.getElementById('loginEmail');
@@ -361,24 +363,70 @@ document.addEventListener('DOMContentLoaded', () => {
       handleRegister();
     });
 
-    // Toggle Forms Login <-> Register
-    btnGotoRegister.addEventListener('click', (e) => {
-      e.preventDefault();
+    // Router / View Toggling Helpers (Login <-> Register)
+    function showRegisterForm() {
       loginSection.style.display = 'none';
       registerSection.style.display = 'block';
+      
+      tabLoginBtn.classList.remove('active');
+      tabRegisterBtn.classList.add('active');
+      
+      const indicator = document.querySelector('.auth-tab-indicator');
+      if (indicator) indicator.style.transform = 'translateX(100%)';
+      
       registerSection.style.animation = 'none';
       void registerSection.offsetWidth;
       registerSection.style.animation = 'fadeIn 0.4s ease-out forwards';
+    }
+
+    function showLoginForm() {
+      registerSection.style.display = 'none';
+      loginSection.style.display = 'block';
+      
+      tabRegisterBtn.classList.remove('active');
+      tabLoginBtn.classList.add('active');
+      
+      const indicator = document.querySelector('.auth-tab-indicator');
+      if (indicator) indicator.style.transform = 'translateX(0)';
+      
+      loginSection.style.animation = 'none';
+      void loginSection.offsetWidth;
+      loginSection.style.animation = 'fadeIn 0.4s ease-out forwards';
+    }
+
+    // Toggle Forms Login <-> Register (via links)
+    btnGotoRegister.addEventListener('click', (e) => {
+      e.preventDefault();
+      window.location.hash = '#register';
     });
 
     btnGotoLogin.addEventListener('click', (e) => {
       e.preventDefault();
-      registerSection.style.display = 'none';
-      loginSection.style.display = 'block';
-      loginSection.style.animation = 'none';
-      void loginSection.offsetWidth;
-      loginSection.style.animation = 'fadeIn 0.4s ease-out forwards';
+      window.location.hash = '#login';
     });
+
+    // Toggle Forms via Tabs
+    tabLoginBtn.addEventListener('click', () => {
+      window.location.hash = '#login';
+    });
+
+    tabRegisterBtn.addEventListener('click', () => {
+      window.location.hash = '#register';
+    });
+
+    // Hash Routing Listener
+    function handleHashRoute() {
+      if (window.location.hash === '#register') {
+        showRegisterForm();
+      } else {
+        showLoginForm();
+      }
+    }
+
+    window.addEventListener('hashchange', handleHashRoute);
+    
+    // Initial Routing trigger
+    handleHashRoute();
 
     // Show/Hide Password buttons toggle
     function bindPasswordToggle(buttonEl, inputEl) {

@@ -1534,3 +1534,59 @@ body.light-theme .form-control {
     transform: translateX(0);
   }
 }
+
+/* ==========================================
+   AUTH TABS SWITCHER ESTILOS
+   ========================================== */
+.auth-tabs {
+  display: flex;
+  position: relative;
+  background: rgba(15, 23, 42, 0.4);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  margin-bottom: 28px;
+}
+
+body.light-theme .auth-tabs {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.auth-tab-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 10px 0;
+  cursor: pointer;
+  z-index: 2;
+  transition: var(--transition);
+}
+
+.auth-tab-btn:hover {
+  color: var(--text-primary);
+}
+
+.auth-tab-btn.active {
+  color: #ffffff;
+}
+
+body.light-theme .auth-tab-btn.active {
+  color: #ffffff;
+}
+
+.auth-tab-indicator {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  bottom: 4px;
+  width: calc(50% - 4px);
+  background: var(--primary);
+  border-radius: calc(var(--radius-md) - 2px);
+  z-index: 1;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);
+}
